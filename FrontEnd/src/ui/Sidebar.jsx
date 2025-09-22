@@ -67,6 +67,12 @@ function Sidebar({ role }) {
                   Exam Schedules
                 </NavLink>
               </li>
+              <li>
+                <MdQuestionMark className="inline-block mr-3" size="30px" />
+                <NavLink to="/student-mcqs">
+                  MCQ's
+                </NavLink>
+              </li>
             </>
           )}
         </ul>

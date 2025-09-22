@@ -1,4 +1,5 @@
 import { useState } from "react";
+import apiClient from "../services/apiClient";
 import { useNavigate, Link } from "react-router-dom";
 
 function Register() {
@@ -27,25 +28,20 @@ function Register() {
 
     // Make API call to backend to register user
     try {
-      const response = await fetch("http://localhost:8080/api/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await apiClient.post("/api/register", formData);
 
-      if (response.ok) {
+      if (response.status === 200) {
         // Successful registration
         alert("Registration Successful! Redirecting to Login...");
         navigate("/login"); // Redirect to login page
-      } else {
-        const data = await response.json();
-        setError(data.message || "Registration failed. Please try again.");
       }
     } catch (err) {
-      console.error("Error during registration:", err);
-      setError("An error occurred. Please try again later.");
+      if (err.response && err.response.data && err.response.data.message) {
+        setError(err.response.data.message);
+      } else {
+        console.error("Error during registration:", err);
+        setError("An error occurred. Please try again later.");
+      }
     }
   };
 

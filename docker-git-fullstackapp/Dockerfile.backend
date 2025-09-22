@@ -1,0 +1,16 @@
+
+# ---------- Run stage only (use local JAR) ----------
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+# Copy jar from local build
+COPY ../fsad_backend/target/*.jar app.jar
+
+# Expose backend port
+EXPOSE 8081
+
+# Optional JVM opts
+ENV JAVA_OPTS=""
+
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+    

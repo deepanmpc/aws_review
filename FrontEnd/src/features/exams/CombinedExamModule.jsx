@@ -65,7 +65,7 @@ function UploadExamPage() {
         <label className="block">
           Year:
           <select
-            className="border p-2 w-full bg-white"
+            className="border p-2 w-full bg-white text-white"
             value={form.year}
             onChange={(e) => setForm({ ...form, year: e.target.value })}
           >
@@ -79,7 +79,7 @@ function UploadExamPage() {
         <label className="block">
           Program of Study:
           <select
-            className="border p-2 w-full bg-white"
+            className="border p-2 w-full bg-white text-white"
             value={form.course}
             onChange={(e) => setForm({ ...form, course: e.target.value })}
           >
@@ -93,7 +93,7 @@ function UploadExamPage() {
         <label className="block">
           Exam Name:
           <select
-            className="border p-2 w-full bg-white"
+            className="border p-2 w-full bg-white text-white"
             value={form.examName}
             onChange={(e) => setForm({ ...form, examName: e.target.value })}
           >
@@ -107,7 +107,7 @@ function UploadExamPage() {
         <label className="block">
           Subject Name:
           <select
-            className="border p-2 w-full bg-white"
+            className="border p-2 w-full bg-white text-white"
             value={form.subjectName}
             onChange={(e) => setForm({ ...form, subjectName: e.target.value })}
           >
@@ -123,7 +123,7 @@ function UploadExamPage() {
           <input
             type="file"
             accept=".pdf"
-            className="border p-2 w-full bg-white"
+            className="border p-2 w-full bg-white text-white"
             onChange={(e) => setPdfFile(e.target.files[0])}
           />
         </label>

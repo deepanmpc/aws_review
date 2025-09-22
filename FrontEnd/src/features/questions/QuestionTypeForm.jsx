@@ -29,7 +29,7 @@ function QuestionTypeForm({examName}){
                     <Form className="bg-white flex flex-col gap-6 p-8">
                        
                         <div>
-                        <Field name="questionType" as='select' className="w-2/4 p-2 focus:outline-none  border-2 border-slate-400">
+                        <Field name="questionType" as='select' className="w-2/4 p-2 focus:outline-none  border-2 border-slate-400 text-white">
                             <option value=""  disabled hidden>Choose here</option>
                             <option value='mcq'>Mcq</option>
                             <option value='descriptive'>Descriptive</option>

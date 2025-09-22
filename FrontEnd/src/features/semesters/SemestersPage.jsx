@@ -55,27 +55,27 @@ function SemestersPage() {
           placeholder="Semester Name"
           value={form.semesterName}
           onChange={(e) => setForm({ ...form, semesterName: e.target.value })}
-          className="border p-2 rounded"
+          className="border p-2 rounded text-white"
           required
         />
         <input
           type="date"
           value={form.startDate}
           onChange={(e) => setForm({ ...form, startDate: e.target.value })}
-          className="border p-2 rounded"
+          className="border p-2 rounded text-white"
           required
         />
         <input
           type="date"
           value={form.endDate}
           onChange={(e) => setForm({ ...form, endDate: e.target.value })}
-          className="border p-2 rounded"
+          className="border p-2 rounded text-white"
           required
         />
         <select
           value={form.status}
           onChange={(e) => setForm({ ...form, status: e.target.value })}
-          className="border p-2 rounded"
+          className="border p-2 rounded text-white"
         >
           <option value="Upcoming">Upcoming</option>
           <option value="Ongoing">Ongoing</option>
@@ -85,7 +85,7 @@ function SemestersPage() {
           type="number"
           value={form.year}
           onChange={(e) => setForm({ ...form, year: e.target.value })}
-          className="border p-2 rounded"
+          className="border p-2 rounded text-white"
           placeholder="Year"
           required
         />
@@ -93,7 +93,7 @@ function SemestersPage() {
           type="text"
           value={form.courseName}
           onChange={(e) => setForm({ ...form, courseName: e.target.value })}
-          className="border p-2 rounded"
+          className="border p-2 rounded text-white"
           placeholder="Course Name"
           required
         />

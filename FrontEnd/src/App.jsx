@@ -15,18 +15,20 @@ import Batches from './pages/Batches';
 import CourseBatches from './features/batches/CourseBatches';
 import CombinedExamModule from './features/exams/CombinedExamModule';
 import Question from './pages/Questions';
-import CreateExamQuestion from './features/questions/CreateExamQuestion';
+import ExamQuestions from './features/questions/ExamQuestions';
 import CreateMcqForm from './features/questions/CreateMcqForm';
 import ContactForm from './pages/ContactForm';
 import SubjectsPage from './features/subjects/SubjectsPage';
 import Semesters from './features/semesters/SemestersPage';
 import About from './components/About';
+import CreateExamForm from './features/exams/CreateExamForm'; // Import CreateExamForm
 
 // Exam-related pages
 import OnlineExamPage from './components/OnlineExamPage';
 import PracticeQuestionsPage from './components/PracticeQuestionsPage';
 import ExamSchedulesPage from './components/ExamSchedulesPage';
 import DownloadAllPapers from "./components/samplepapers"; 
+import StudentMcqPage from "./pages/StudentMcqPage";
 import Marks from './features/marks';
 
 const queryClient = new QueryClient({
@@ -43,7 +45,7 @@ function App() {
       <ReactQueryDevtools initialIsOpen={false} />
       <Toaster position="top-center" />
 
-      <Router basename="/online_examination_system_dynamic/">
+  <Router>
         <Routes>
 
           {/* Public Routes */}
@@ -62,8 +64,9 @@ function App() {
             <Route path="semesters" element={<Semesters />} />
             <Route path="subjects" element={<SubjectsPage />} />
             <Route path="questions" element={<Question />} />
-            <Route path="questions/:examName" element={<CreateExamQuestion />} />
+            <Route path="questions/:examName" element={<ExamQuestions />} />
             <Route path="create-mcq" element={<CreateMcqForm />} />
+            <Route path="create-exam" element={<CreateExamForm />} /> {/* New route for creating exams */}
             <Route path="marks" element={<Marks />} />
           </Route>
 
@@ -75,6 +78,7 @@ function App() {
           <Route path="/practice-questions" element={<ProtectedRoute allowedRoles={["student"]}><PracticeQuestionsPage /></ProtectedRoute>} />
           <Route path="/exam-schedules" element={<ProtectedRoute allowedRoles={["student"]}><ExamSchedulesPage /></ProtectedRoute>} />
           <Route path="/sample-papers" element={<ProtectedRoute allowedRoles={["student"]}><DownloadAllPapers /></ProtectedRoute>} />
+          <Route path="/student-mcqs" element={<ProtectedRoute allowedRoles={["student"]}><StudentMcqPage /></ProtectedRoute>} />
         </Routes>
       </Router>
     </QueryClientProvider>

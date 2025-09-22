@@ -42,6 +42,7 @@ public class RegisterService {
         user.setPhone(request.getPhone());
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword())); // Encrypt password
+        user.setRole("student"); // Set default role
 
         // Save the user to the repository
         userRepository.save(user);

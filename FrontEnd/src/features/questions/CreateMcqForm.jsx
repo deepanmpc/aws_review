@@ -78,7 +78,7 @@ function CreateMcqForm() {
           <select
             value={examName}
             onChange={(e) => setExamName(e.target.value)}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm text-white"
             required
           >
             <option value="">-- Select an Exam --</option>
@@ -96,7 +96,7 @@ function CreateMcqForm() {
             type="text"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm text-white"
             required
           />
         </div>
@@ -105,11 +105,11 @@ function CreateMcqForm() {
           <label className="block text-sm font-medium text-gray-700">Options:</label>
           {options.map((option, index) => (
             <input
-              key={index}
+              key={`option-${index}`}
               type="text"
               value={option}
               onChange={(e) => handleOptionChange(index, e.target.value)}
-              className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm"
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm text-white"
               placeholder={`Option ${index + 1}`}
               required
             />
@@ -122,7 +122,7 @@ function CreateMcqForm() {
             type="text"
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm text-white"
             required
           />
         </div>
@@ -133,7 +133,7 @@ function CreateMcqForm() {
             type="number"
             value={points}
             onChange={(e) => setPoints(Number(e.target.value))}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm text-white"
             required
           />
         </div>

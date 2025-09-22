@@ -1,9 +1,12 @@
 package com.exam.fsad.controller;
 
 import com.exam.fsad.model.RegisteredUser; // Added import
+import com.exam.fsad.util.JwtUtil;
 import com.exam.fsad.service.UserService;
+import com.exam.fsad.service.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException; // Added import
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +19,12 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Autowired
+    private CustomUserDetailsService customUserDetailsService;
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
@@ -30,7 +39,9 @@ public class UserController {
             // Fetch the user again to get the role
             RegisteredUser user = userService.getUserByUsername(username)
                                             .orElseThrow(() -> new UsernameNotFoundException("User not found after authentication"));
-            return ResponseEntity.ok(Map.of("message", "Login successful", "user", username, "role", user.getRole()));
+            final UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
+            final String token = jwtUtil.generateToken(userDetails);
+            return ResponseEntity.ok(Map.of("message", "Login successful", "user", username, "role", user.getRole(), "token", token));
         } else {
             return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials", "user", username));
         }

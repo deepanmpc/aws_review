@@ -2,6 +2,8 @@ import { useNavigate } from "react-router-dom";
 import Button from "../ui/Button";
 import ChooseExam from "../features/questions/ChooseExam";
 
+import { useExams } from "../features/exams/useExams";
+
 function Question(){
 
     const navigate = useNavigate();

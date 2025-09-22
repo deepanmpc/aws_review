@@ -5,6 +5,8 @@ import com.exam.fsad.repository.ExamRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class ExamService {
 
@@ -16,7 +18,7 @@ public class ExamService {
         return examRepository.save(exam);
     }
 
-    public Exam getExamByName(String name) {
+    public Optional<Exam> getExamByName(String name) {
         return examRepository.findByName(name);
     }
 }

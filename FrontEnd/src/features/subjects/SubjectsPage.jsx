@@ -81,19 +81,19 @@ function SubjectsPage() {
       {/* Form to add new subject */}
       <form className="mb-6 space-y-2" onSubmit={handleSubmit}>
         <input
-          className="border p-2 w-full"
+          className="border p-2 w-full text-white"
           placeholder="Subject Name"
           value={form.subjectName}
           onChange={(e) => setForm({ ...form, subjectName: e.target.value })}
         />
         <input
-          className="border p-2 w-full"
+          className="border p-2 w-full text-white"
           placeholder="Subject Code"
           value={form.subjectCode}
           onChange={(e) => setForm({ ...form, subjectCode: e.target.value })}
         />
         <textarea
-          className="border p-2 w-full"
+          className="border p-2 w-full text-white"
           placeholder="Subject Description"
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}

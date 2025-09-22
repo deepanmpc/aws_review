@@ -50,7 +50,7 @@ function Form({current={},setShowCreateForm,setEditForm}){
 
                         <label htmlFor="courseName" className="text-md font-medium">Course name</label>
                         <div>
-                        <Field name="courseName" type="text" className="focus:outline-none  border-2 border-slate-400" />
+                        <Field name="courseName" type="text" className="focus:outline-none  border-2 border-slate-400 text-white" />
                         <ErrorMessage name="courseName" />
                         </div>
                         </div>
@@ -59,7 +59,7 @@ function Form({current={},setShowCreateForm,setEditForm}){
 
                         <label htmlFor="courseCode" className="text-md font-medium">Course code</label>
                         <div>
-                        <Field name="courseCode" type="text" className="focus:outline-none  border-2 border-slate-400" />
+                        <Field name="courseCode" type="text" className="focus:outline-none  border-2 border-slate-400 text-white" />
                         <ErrorMessage name="courseCode" />
                         </div>
                         </div>
@@ -68,7 +68,7 @@ function Form({current={},setShowCreateForm,setEditForm}){
                         <label htmlFor="courseDescription" className="text-md font-medium">Course description</label>
                         <div>
 
-                        <Field name="courseDescription" as="textarea"  className="focus:outline-none border-2 border-slate-400"   />
+                        <Field name="courseDescription" as="textarea"  className="focus:outline-none border-2 border-slate-400 text-white"   />
                         <ErrorMessage name="courseDescription" />
                         </div>
                         </div>

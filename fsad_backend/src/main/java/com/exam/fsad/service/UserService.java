@@ -18,15 +18,15 @@ public class UserService {
     private PasswordEncoder passwordEncoder;
 
     public boolean authenticate(String username, String password) {
-        // WARNING: TEMPORARY BYPASS FOR DEBUGGING. DO NOT USE IN PRODUCTION.
         Optional<RegisteredUser> userOpt = registeredUserRepository.findByEmail(username);
 
         if (userOpt.isPresent()) {
-            System.out.println("Authentication bypassed for existing user: " + username);
-            return true; // Always return true for existing user for testing
+            RegisteredUser user = userOpt.get();
+            // Check if the provided password matches the stored encrypted password
+            return passwordEncoder.matches(password, user.getPassword());
         } else {
-            System.out.println("User not found: " + username + ". Authentication failed (no bypass for non-existent users).");
-            return false; // Do not bypass if user does not exist
+            // User not found
+            return false;
         }
     }
 

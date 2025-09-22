@@ -1,7 +1,7 @@
 import { FaGoogle, FaFacebook, FaApple } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
+import apiClient from "../services/apiClient.js"; // Import the configured axios instance
 
 function Login() {
   const navigate = useNavigate();
@@ -14,37 +14,26 @@ function Login() {
 
   // Handle the login process
   const handleLogin = async () => {
-    // TEMPORARY INSECURE ADMIN BYPASS FOR TESTING ONLY
-    if (role === "admin") {
-      if (adminPassword === "admin") {
-        localStorage.setItem("userRole", "admin");
-        navigate("/admin-dashboard");
-        return; // Bypass backend for admin login
-      } else {
-        setErrorMessage("Invalid admin password.");
-        return;
-      }
-    }
-
     try {
-      // Determine the endpoint based on role selection
-      const loginEndpoint = "http://localhost:8080/user/login"; // Both admin and student use the same login endpoint
+      const loginEndpoint = "/user/login";
 
       // Prepare credentials
       const credentials = {
-        username,
-        password: password, // Only student password is sent to backend now
+        username: role === 'admin' ? 'admin@example.com' : username, // Use admin@example.com for admin login
+        password: role === 'admin' ? adminPassword : password,
       };
 
       // Make the POST request to the backend for login
-      const response = await axios.post(loginEndpoint, credentials);
+      const response = await apiClient.post(loginEndpoint, credentials);
 
-      // If the response is successful, store user role and navigate
+      // If the response is successful (status 200), store user role and navigate
       if (response.status === 200) {
         const userRole = response.data.role; // Get role from backend response
+        const token = response.data.token; // Get token from backend response
         localStorage.setItem("userRole", userRole);
+        localStorage.setItem("token", token); // Store the token
 
-        if (userRole === "admin") { // This path should ideally not be hit if admin is bypassed above
+        if (userRole === "admin") {
           navigate("/admin-dashboard");
         } else if (userRole === "student") {
           navigate("/student-dashboard");
@@ -52,9 +41,14 @@ function Login() {
           setErrorMessage("Unknown user role received.");
         }
       }
-    } catch (error) {
-      // If an error occurs, set the error message
-      setErrorMessage("Invalid username or password. Please try again.");
+    } catch (err) {
+      // If an error occurs (e.g., 401 Unauthorized), set the error message
+      if (err.response && err.response.data && err.response.data.error) {
+        setErrorMessage(err.response.data.error);
+      } else {
+        setErrorMessage("Invalid username or password. Please try again.");
+      }
+      console.error("Login error:", err);
     }
   };
 
@@ -94,11 +88,11 @@ function Login() {
             </label>
           </div>
 
-          {role === "student" ? (
+          {role === "student" && (
             <>
               <input
                 type="text"
-                placeholder="Email, phone & username"
+                placeholder="Email"
                 className="input input-bordered w-full mb-4"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -116,7 +110,9 @@ function Login() {
                 </span>
               </div>
             </>
-          ) : (
+          )}
+
+          {role === "admin" && (
             <div className="relative">
               <input
                 type="password"

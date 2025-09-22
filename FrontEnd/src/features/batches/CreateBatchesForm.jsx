@@ -47,7 +47,7 @@ function CreateBatchesForm({courseName,setShowCreateForm={},currentBatch={},setE
 
                         <label htmlFor="batchName" className="text-md font-medium">Batch name</label>
                         <div>
-                        <Field name="batchName" type="text" className="focus:outline-none  border-2 border-slate-400" />
+                        <Field name="batchName" type="text" className="focus:outline-none  border-2 border-slate-400 text-white" />
                         <ErrorMessage name="batchName" />
                         </div>
                         </div>
@@ -56,7 +56,7 @@ function CreateBatchesForm({courseName,setShowCreateForm={},currentBatch={},setE
 
                         <label htmlFor="batchCode" className="text-md font-medium">Batch code</label>
                         <div>
-                        <Field name="batchCode" type="text" className="focus:outline-none  border-2 border-slate-400" />
+                        <Field name="batchCode" type="text" className="focus:outline-none  border-2 border-slate-400 text-white" />
                         <ErrorMessage name="batchCode" />
                         </div>
                         </div>
@@ -64,7 +64,7 @@ function CreateBatchesForm({courseName,setShowCreateForm={},currentBatch={},setE
                         <div className="grid grid-cols-[0.5fr_1fr] items-center">
                             <label htmlFor="batchDescription" className="text-md font-medium">Batch description</label>
                             <div>
-                                <Field name="batchDescription" type="text" className="focus:outline-none  border-2 border-slate-400" />
+                                <Field name="batchDescription" type="text" className="focus:outline-none  border-2 border-slate-400 text-white" />
                                 <ErrorMessage name="batchDescription" />
                             </div>
                         </div>

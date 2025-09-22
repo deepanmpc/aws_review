@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.Random;
 
 @Service
@@ -22,10 +23,7 @@ public class McqService {
 
     public Mcq createMcq(String question, List<String> options, String answer, int points, String examName) {
         try {
-            Exam exam = examService.getExamByName(examName);
-            if (exam == null) {
-                exam = examService.createExam(examName);
-            }
+            Exam exam = examService.getExamByName(examName).orElseThrow(() -> new RuntimeException("Exam not found: " + examName));
             Mcq mcq = new Mcq(question, options, answer, points, exam);
             return mcqRepository.save(mcq);
         } catch (Exception e) {
@@ -36,9 +34,9 @@ public class McqService {
 
     public List<Mcq> getMcqsByExamName(String examName) {
         try {
-            Exam exam = examService.getExamByName(examName);
-            if (exam != null) {
-                return exam.getMcqs();
+            Optional<Exam> optionalExam = examService.getExamByName(examName);
+            if (optionalExam.isPresent()) {
+                return optionalExam.get().getMcqs();
             }
             return Collections.emptyList();
         } catch (Exception e) {

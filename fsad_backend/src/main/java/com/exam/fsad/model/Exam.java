@@ -1,10 +1,18 @@
 package com.exam.fsad.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Data
 public class Exam {
 
     @Id
@@ -12,9 +20,11 @@ public class Exam {
     private Long id;
 
     private String name;
+    private String description;
+    private int totalMarks;
 
-    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL)
-    private List<Mcq> mcqs;
+    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Mcq> mcqs = new ArrayList<>();
 
     public Exam() {
     }
@@ -23,20 +33,17 @@ public class Exam {
         this.name = name;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
+    // Manually added setters to resolve compilation issues
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setTotalMarks(int totalMarks) {
+        this.totalMarks = totalMarks;
     }
 
     public List<Mcq> getMcqs() {
